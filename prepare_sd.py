@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--wifi-ssid", help="nazwa sieci Wi-Fi 2,4 GHz (zapis do kamery przy pierwszym uruchomieniu)")
     ap.add_argument("--wifi-psk", help="hasło Wi-Fi")
     ap.add_argument("--yes", action="store_true", help="nie pytaj o potwierdzenie")
+    ap.add_argument("--web-camera", action="store_true",
+                    help="podglad w przegladarce: go2rtc na :1984 (wideo) i zdjecie bez hasla (GO2RTC_WEB, SNAPSHOT_NOAUTH w system.conf; patrz docs/GO2RTC_WEB.md)")
     ap.add_argument("--fix-ssid", action="store_true",
                     help="włącz fix_ssid.sh: wpisz SSID z --wifi-ssid do FIX_SSID w system.conf (patrz docs/FIX_SSID.md)")
     a = ap.parse_args()
@@ -87,6 +89,10 @@ def main():
     set_conf(conf, "USERNAME", a.username)
     set_conf(conf, "PASSWORD", password)
     set_conf(conf, "SSH_PASSWORD", password)
+    if a.web_camera:
+        set_conf(conf, "GO2RTC_WEB", "yes")
+        set_conf(conf, "SNAPSHOT_NOAUTH", "yes")
+        print("web-camera: WLACZONY (go2rtc :1984 bez hasla + zdjecie bez hasla; tylko siec lokalna)")
     if a.fix_ssid:
         set_conf(conf, "FIX_SSID", a.wifi_ssid)
         print("fix_ssid: WŁĄCZONY dla SSID '%s' (FIX_SSID w system.conf, cron co 5 min)" % a.wifi_ssid)

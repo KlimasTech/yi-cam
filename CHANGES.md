@@ -34,6 +34,15 @@ w `check_conf.sh` i w CGI `service/reboot/reset/get_configs/set_configs`).
 | rename `yi-hack` → `yi-cam` | katalog, skrypty, binarki (podmiana bajt w bajt), `lower_half_init.sh`; wyłączona aktualizacja z GitHuba (`fw_upgrade.sh` to atrapa, panel bez sekcji aktualizacji) |
 | pakiet `y21ga` | `lower_half_init.sh` i `Factory/` z oficjalnego `y21ga_0.3.7.tgz` (`base/y21ga/`) |
 
+## Dodane: podgląd w przeglądarce (opcjonalnie, domyślnie wyłączony)
+
+| Co | Opis |
+|---|---|
+| `script/go2rtc_web.sh` | go2rtc na `:1984` (`stream.mp4?src=cam` / `cam_hd`) ze źródłem `h264grabber`, bez własnego RTSP/WebRTC, w pętli z restartem; start z `system.sh` gdy `GO2RTC_WEB=yes` |
+| `system.sh` | wyjątek `/cgi-bin/snapshot.sh::` w `httpd.conf` gdy `SNAPSHOT_NOAUTH=yes`; start `go2rtc_web.sh` gdy `GO2RTC_WEB=yes` |
+| `check_conf.sh`, `build.py` | domyślne klucze `SNAPSHOT_NOAUTH=no`, `GO2RTC_WEB=no` |
+| `prepare_sd.py --web-camera` | ustawia oba klucze na `yes` w `system.conf` karty; `docs/GO2RTC_WEB.md` |
+
 ## Zmienione
 
 | Plik | Zmiana |

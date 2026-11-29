@@ -38,6 +38,10 @@ Skrypt `yi-cam/script/fix_ssid.sh` jest w firmware, a wpis w cronie w domyślnym
 `yi-cam/etc/system.conf` nie ustawisz `FIX_SSID=NazwaSieci` (albo nie użyjesz `prepare_sd.py ... --fix-ssid`).
 Opis, zabezpieczenia i ręczna instalacja: [docs/FIX_SSID.md](docs/FIX_SSID.md).
 
+## Podgląd w przeglądarce (opcjonalnie)
+
+Domyślnie **wyłączony**. `GO2RTC_WEB=yes` uruchamia go2rtc z wideo MP4 na `:1984`, `SNAPSHOT_NOAUTH=yes` udostępnia zdjęcie bez hasła; razem służą do pokazania obrazu w zewnętrznych stronach w sieci lokalnej. Oba otwierają obraz bez hasła, więc tylko w zaufanej sieci. Włączenie: `prepare_sd.py ... --web-camera` albo ręcznie w `system.conf`. Szczegóły i adresy: [docs/GO2RTC_WEB.md](docs/GO2RTC_WEB.md).
+
 ## Co jest w środku
 
 | Element | Opis |

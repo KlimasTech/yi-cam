@@ -157,6 +157,10 @@ if [[ x$(get_config USERNAME) != "x" ]] ; then
     RTSP_USERPWD=$USERNAME:$PASSWORD@
     ONVIF_USERPWD="user=$USERNAME\npassword=$PASSWORD"
     echo "/onvif::" > /tmp/httpd.conf
+    if [[ $(get_config SNAPSHOT_NOAUTH) == "yes" ]] ; then
+        # tylko zdjecie z kamery bez hasla (podglad w zewnetrznych panelach); reszta panelu nadal z haslem
+        echo "/cgi-bin/snapshot.sh::" >> /tmp/httpd.conf
+    fi
     echo "/:$USERNAME:$PASSWORD" >> /tmp/httpd.conf
     chmod 0600 /tmp/httpd.conf
 fi
@@ -293,6 +297,11 @@ if [[ $(get_config HTTPD) == "yes" ]] ; then
     mkdir -p /tmp/sd/yi-hack/www/record
     mount --bind /tmp/sd/record /tmp/sd/yi-hack/www/record
     httpd -p $HTTPD_PORT -h $YI_HACK_PREFIX/www/ -c /tmp/httpd.conf
+fi
+
+if [[ $(get_config GO2RTC_WEB) == "yes" ]] && [ -f $YI_HACK_PREFIX/script/go2rtc_web.sh ]; then
+    log "Starting go2rtc web"
+    sh $YI_HACK_PREFIX/script/go2rtc_web.sh > /dev/null 2>&1 &
 fi
 
 if [[ $(get_config TELNETD) == "no" ]] ; then
