@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Yi-cam</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%230a84ff%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a1 1 0 0 0 .8-.4l.8-1.2A1 1 0 0 1 9.1 4h5.8a1 1 0 0 1 .8.4l.8 1.2a1 1 0 0 0 .8.4h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z%27/%3E%3Ccircle cx=%2712%27 cy=%2712.5%27 r=%273.6%27/%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--sep:#38383a;--tx:#f5f5f7;--tx2:#98989f;--ac:#0a84ff;--ok:#30d158;--wa:#ff9f0a;--er:#ff453a;--r:14px;--mat:rgba(28,28,30,.72)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg);color:var(--tx);font:100%/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;padding-bottom:calc(3rem + env(safe-area-inset-bottom))}
+a{color:var(--ac);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--mat);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;gap:.6rem;max-width:56rem;margin:0 auto;padding:.7rem 1rem .3rem}
+.top h1{font-size:1.15rem;line-height:1.1;letter-spacing:-.01em;font-weight:650;margin:0;flex:1}
+.top .st{font-size:.75rem;color:var(--tx2)}
+.dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);margin-right:.35rem;vertical-align:middle}
+.dot.off{background:var(--er)}
+nav{display:flex;gap:.25rem;overflow-x:auto;max-width:56rem;margin:0 auto;padding:.2rem .75rem .6rem;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--tx2);font-size:.9rem;font-weight:550;padding:.38rem .8rem;border-radius:999px;transition:background .2s,color .2s,transform .1s}
+nav a:active{transform:scale(.96)}
+nav a.on{background:rgba(255,255,255,.14);color:var(--tx)}
+main{max-width:56rem;margin:0 auto;padding:.5rem 1rem}
+h2{font-size:1.9rem;line-height:1.1;letter-spacing:-.025em;margin:1.1rem 0 .3rem;font-weight:700}
+h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);font-weight:600;margin:1.5rem .9rem .45rem}
+.lead{color:var(--tx2);margin:0 0 .5rem;font-size:.95rem}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;min-height:2.9rem;border-top:1px solid var(--sep);position:relative}
+.card>.row:first-child,.card>div:first-child>.row:first-child{border-top:0}
+.row .l{flex:1;min-width:0}
+.row .l small,.hint{display:block;color:var(--tx2);font-size:.78rem;line-height:1.3;margin-top:.1rem;font-weight:400}
+.row .v{color:var(--tx2);text-align:right;word-break:break-all;font-variant-numeric:tabular-nums}
+.row.st{flex-direction:column;align-items:stretch;gap:.4rem}
+input[type=text],input[type=password],input[type=number],select,textarea{font:inherit;color:var(--tx);background:var(--card2);border:1px solid transparent;border-radius:10px;padding:.5rem .65rem;outline:0;min-width:0;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.row input[type=text],.row input[type=password],.row input[type=number],.row select{width:min(16rem,52%)}
+.row.st input,.row.st select,.row.st textarea{width:100%}
+textarea{resize:vertical;min-height:5rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+select{appearance:none;-webkit-appearance:none;padding-right:1.8rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2398989f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .65rem center}
+.sw{position:relative;flex:none;width:3.1rem;height:1.9rem}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;background:#39393d;border-radius:999px;transition:background .25s}
+.sw i::after{content:"";position:absolute;top:.15rem;left:.15rem;width:1.6rem;height:1.6rem;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw input:checked+i{background:var(--ok)}
+.sw input:checked+i::after{transform:translateX(1.2rem)}
+.sw input:active+i::after{width:1.9rem}
+.sw input:checked:active+i::after{transform:translateX(.9rem)}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:.62rem 1.1rem;background:var(--ac);color:#fff;cursor:pointer;transition:transform .1s,opacity .2s,background .2s;display:inline-block;text-align:center}
+button:active,.btn:active{transform:scale(.97);opacity:.85}
+button.sec,.btn.sec{background:var(--card2);color:var(--ac)}
+button.dng,.btn.dng{background:rgba(255,69,58,.16);color:var(--er)}
+button.sm,.btn.sm{padding:.35rem .75rem;font-size:.85rem;border-radius:9px}
+button:disabled{opacity:.4;pointer-events:none}
+.acts{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem .2rem 0}
+.acts .msg{color:var(--tx2);font-size:.85rem}
+.note{color:var(--tx2);font-size:.8rem;margin:.5rem .9rem 0}
+.bar{height:.55rem;border-radius:999px;background:#3a3a3c;overflow:hidden;margin-top:.45rem}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--ok);transition:width .7s cubic-bezier(.2,.8,.2,1),background .4s}
+.bar i.w{background:var(--wa)}.bar i.e{background:var(--er)}
+.m{padding:.85rem .9rem;border-top:1px solid var(--sep)}
+.m:first-child{border-top:0}
+.m .t{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.m .t b{font-weight:600}
+.m .t span{color:var(--tx2);font-size:.85rem;font-variant-numeric:tabular-nums}
+.m .s{display:flex;justify-content:space-between;color:var(--tx2);font-size:.78rem;margin-top:.35rem;font-variant-numeric:tabular-nums}
+.big{font-size:2rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}
+.list a.it,.list .it{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border-top:1px solid var(--sep);color:var(--tx);cursor:pointer}
+.list .it:first-child{border-top:0}
+.list .it:active{background:var(--card2)}
+.it .l{flex:1;min-width:0}
+.it .l small{display:block;color:var(--tx2);font-size:.78rem}
+.it img{width:4.6rem;height:2.6rem;object-fit:cover;border-radius:7px;background:var(--card2);flex:none}
+.chev{color:var(--tx2);flex:none}
+pre{margin:0;padding:.8rem .9rem;font:.78rem/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:var(--tx2)}
+#snap{width:100%;display:block;border-radius:10px;background:var(--card2);min-height:6rem}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{width:min(36rem,100%);max-height:92vh;overflow:auto;background:var(--mat);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-radius:20px 20px 0 0;padding:1.1rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1);border-top:1px solid rgba(255,255,255,.1)}
+.ov.on .sheet{transform:none}
+.sheet video{width:100%;border-radius:12px;background:#000}
+.sheet p{margin:.2rem 0 1rem}
+.sheet .acts{margin:0}
+.sheet .acts button{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translate(-50%,2rem);background:var(--mat);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);padding:.6rem 1.1rem;border-radius:999px;opacity:0;transition:.3s cubic-bezier(.2,.9,.25,1);z-index:60;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.e{color:var(--er)}
+.sp{display:inline-block;width:1rem;height:1rem;border:2px solid var(--tx2);border-top-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:middle}
+@keyframes r{to{transform:rotate(360deg)}}
+.empty{padding:1.2rem .9rem;color:var(--tx2);text-align:center}
+.eye{font-size:.75rem;color:var(--ac);cursor:pointer;margin-left:.4rem;font-weight:500}
+@media (max-width:560px){.row.f{flex-wrap:wrap;gap:.45rem}.row.f .l{flex:1 1 100%}.row.f input,.row.f select{width:100%!important}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}.sheet{transform:none;opacity:0}.ov.on .sheet{opacity:1}}
+@media (prefers-reduced-transparency:reduce){header,.sheet,#toast{background:#1c1c1e;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.card{border:1px solid var(--tx2)}}
+.brand{flex:1;display:flex;align-items:center;gap:.5rem;min-width:0}.brand .ico{flex:none;color:var(--ac)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a1 1 0 0 0 .8-.4l.8-1.2A1 1 0 0 1 9.1 4h5.8a1 1 0 0 1 .8.4l.8 1.2a1 1 0 0 0 .8.4h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><h1 id="ttl">Yi-cam</h1></div></div>
+ <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+<script>
+"use strict";
+var TZ=[["Polska — Warszawa (CET/CEST)","CET-1CEST,M3.5.0,M10.5.0/3"],["Wielka Brytania — Londyn (GMT/BST)","GMT0BST,M3.5.0/1,M10.5.0"],["Ukraina — Kijów (EET/EEST)","EET-2EEST,M3.5.0/3,M10.5.0/4"],["USA — Nowy Jork (EST/EDT)","EST5EDT,M3.2.0,M11.1.0"],["UTC","UTC0"]];
+var $=function(s,r){return(r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var CGI="cgi-bin/";
+var timers=[];
+
+/* ---------- sieć ---------- */
+var q=[],act=0,MAXC=2;
+function api(url,opt){
+  /* kolejka: kamera ma ~60 MB RAM, więc max 2 zapytania naraz */
+  return new Promise(function(res,rej){q.push([url,opt,res,rej]);pump()});
+}
+function pump(){
+  while(act<MAXC&&q.length){
+    (function(j){
+      act++;
+      fetch(j[0],j[1]).then(function(r){
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        return r.text();
+      }).then(function(t){
+        try{return JSON.parse(t)}catch(e){return{raw:t}}
+      }).then(j[2],j[3]).then(function(){act--;pump()});
+    })(q.shift());
+  }
+}
+var cc={};
+function getConf(n){
+  if(!cc[n])cc[n]=api(CGI+"get_configs.sh?conf="+n).catch(function(e){delete cc[n];throw e});
+  return cc[n];
+}
+function setConf(n,obj){delete cc[n];return api(CGI+"set_configs.sh?conf="+n,{method:"POST",body:JSON.stringify(obj)}).then(function(r){if(r.error!=="false")throw new Error("odrzucone");return r})}
+
+/* ---------- UI: toast, arkusz, potwierdzenie ---------- */
+var tt;
+function toast(m,err){var t=$("#toast");t.textContent=m;t.className="on"+(err?" e":"");clearTimeout(tt);tt=setTimeout(function(){t.className=""},err?4500:2200)}
+function sheet(html){$("#sheet").innerHTML=html;$("#ov").classList.add("on")}
+function closeSheet(){$("#ov").classList.remove("on");var v=$("#sheet video");if(v){v.pause();v.removeAttribute("src");v.load()}setTimeout(function(){if(!$("#ov").classList.contains("on"))$("#sheet").innerHTML=""},400)}
+$("#ov").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+function ask(txt,ok,danger){
+  return new Promise(function(res){
+    sheet("<p>"+esc(txt)+'</p><div class="acts"><button class="sec" id="n">Anuluj</button><button class="'+(danger?"dng":"")+'" id="y">'+esc(ok||"OK")+"</button></div>");
+    $("#n").onclick=function(){closeSheet();res(false)};
+    $("#y").onclick=function(){closeSheet();res(true)};
+  });
+}
+
+/* ---------- pola formularzy ---------- */
+/* typ: sw przełącznik, t tekst, p hasło, n liczba, s lista, a pole wielowierszowe */
+function rowHtml(f){
+  var k=f[0],t=f[1],lab=f[2],hint=f[3]||"",o=f[4];
+  var l='<span class="l">'+esc(lab)+(hint?"<small>"+esc(hint)+"</small>":"")+"</span>";
+  var d=' data-k="'+esc(k)+'"';
+  if(t==="sw")return'<label class="row" data-r="'+k+'">'+l+'<span class="sw"><input type="checkbox"'+d+"><i></i></span></label>";
+  if(t==="a")return'<div class="row st" data-r="'+k+'">'+l+"<textarea"+d+' rows="4" spellcheck="false"></textarea></div>';
+  if(t==="s")return'<div class="row f" data-r="'+k+'">'+l+"<select"+d+">"+o.map(function(x){return'<option value="'+esc(x[0])+'">'+esc(x[1])+"</option>"}).join("")+"</select></div>";
+  var ty=t==="p"?"password":t==="n"?"number":"text";
+  if(t==="p")l='<span class="l">'+esc(lab)+' <span class="eye" data-eye>pokaż</span>'+(hint?"<small>"+esc(hint)+"</small>":"")+"</span>";
+  return'<div class="row f" data-r="'+k+'">'+l+'<input type="'+ty+'"'+d+' autocomplete="off" autocapitalize="off" spellcheck="false"></div>';
+}
+function cardHtml(fields){return'<div class="card">'+fields.map(rowHtml).join("")+"</div>"}
+function fill(root,conf){
+  $$("[data-k]",root).forEach(function(e){
+    var v=conf[e.getAttribute("data-k")];
+    if(v===undefined)return;
+    if(e.type==="checkbox")e.checked=v==="yes";else e.value=v;
+  });
+}
+function collect(root,keys){
+  var o={};
+  $$("[data-k]",root).forEach(function(e){
+    var k=e.getAttribute("data-k");
+    if(keys&&keys.indexOf(k)<0)return;
+    o[k]=e.type==="checkbox"?(e.checked?"yes":"no"):e.value;
+  });
+  return o;
+}
+document.addEventListener("click",function(e){
+  var y=e.target.closest&&e.target.closest("[data-eye]");
+  if(y){var i=y.closest(".row").querySelector("input");i.type=i.type==="password"?"text":"password";y.textContent=i.type==="password"?"pokaż":"ukryj"}
+});
+function saveBar(note){return'<div class="acts"><button data-save>Zapisz</button><span class="msg" data-msg>'+esc(note||"")+"</span></div>"}
+function busy(b,on){b.disabled=on;var m=b.parentNode.querySelector("[data-msg]");if(m&&on)m.innerHTML='<i class="sp"></i> zapisywanie…'}
+
+/* Prosty formularz konfiguracji: pola + plik conf + walidacja */
+function confForm(el,conf,fields,o){
+  o=o||{};
+  el.innerHTML=cardHtml(fields)+saveBar(o.note);
+  getConf(conf).then(function(c){fill(el,c);if(o.onload)o.onload(c,el)}).catch(function(){toast("Nie udało się wczytać ustawień",1)});
+  $("[data-save]",el).onclick=function(){
+    var b=this,data=collect(el);
+    var err=o.check&&o.check(data);
+    if(err){toast(err,1);return}
+    busy(b,1);
+    setConf(conf,data).then(function(){toast("Zapisano");if(o.after)o.after(data)}).catch(function(){toast("Błąd zapisu",1)}).then(function(){busy(b,0);var m=$("[data-msg]",el);if(m)m.textContent=o.note||""});
+  };
+}
+
+/* ---------- pasek użycia ---------- */
+function meter(id,title){return'<div class="m" id="'+id+'"><div class="t"><b>'+title+'</b><span data-p>—</span></div><div class="bar"><i></i></div><div class="s"><span data-a></span><span data-b></span></div></div>'}
+function setMeter(id,pct,a,b,p,inv){
+  var e=$("#"+id);if(!e)return;
+  pct=Math.max(0,Math.min(100,pct));
+  var i=$(".bar i",e);i.style.width=pct+"%";
+  i.className=inv?(pct<=25?"e":pct<=50?"w":""):(pct>=90?"e":pct>=75?"w":"");
+  $("[data-p]",e).textContent=p||Math.round(pct)+"%";
+  $("[data-a]",e).textContent=a||"";$("[data-b]",e).textContent=b||"";
+}
+function fmtK(k){k=+k;if(k>=1048576)return(k/1048576).toFixed(1)+" GB";if(k>=1024)return Math.round(k/1024)+" MB";return k+" kB"}
+function fmtUp(s){s=Math.floor(+s);var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+" d ":"")+h+" h "+m+" min"}
+
+/* ---------- strony ---------- */
+var PAGES=[
+ ["home","Przegląd"],["cam","Kamera"],["rec","Nagrania"],["net","Sieć"],["svc","Usługi"],["snd","Dźwięk"],["adv","Zaawansowane"],["sys","Konserwacja"]
+];
+var view={};
+
+view.home=function(el){
+  el.innerHTML='<h2>Przegląd</h2>'+
+  '<h3>Zasoby</h3><div class="card">'+meter("mRam","Pamięć RAM")+meter("mSwap","Swap")+meter("mSd","Karta microSD")+meter("mWifi","Sygnał Wi‑Fi")+"</div>"+
+  '<h3>Podgląd</h3><div class="card"><div class="row st"><img id="snap" alt="" hidden><div class="acts" style="margin:0"><button id="sh" class="sec">Pobierz zdjęcie (niska rozdz.)</button><button id="sg" class="sec">Wysoka rozdz.</button></div><span class="hint">Zdjęcie jest pobierane tylko na żądanie, żeby nie obciążać pamięci kamery.</span></div></div>'+
+  '<h3>Strumienie i zdjęcia</h3><div class="card list" id="lnk"><div class="empty"><i class="sp"></i></div></div>'+
+  '<h3>System</h3><div class="card" id="sysc"></div><h3>Sieć</h3><div class="card" id="netc"></div>';
+  function snap(res){var i=$("#snap");i.hidden=false;i.src=CGI+"snapshot.sh?res="+res+"&t="+Date.now()}
+  $("#sh").onclick=function(){snap("low")};$("#sg").onclick=function(){snap("high")};
+  var up0=0,t0=0;
+  function R(k,v){return'<div class="row"><span class="l">'+k+'</span><span class="v">'+esc(v)+"</span></div>"}
+  function stat(){
+    api(CGI+"status.json").then(function(s){
+      $("#sysc").innerHTML=R("Nazwa hosta",s.hostname)+R("Wersja yi-cam",s.fw_version)+R("Wersja firmware",s.home_version)+R("Model",s.model_suffix)+R("Numer seryjny",s.serial_number)+R("Czas lokalny",s.local_time)+'<div class="row"><span class="l">Czas pracy</span><span class="v" id="upt"></span></div>'+R("Obciążenie (1/5/15 min)",s.load_avg);
+      up0=+s.uptime;t0=Date.now();
+      $("#netc").innerHTML=R("Adres IP",s.local_ip)+R("Maska",s.netmask)+R("Brama",s.gateway)+R("MAC",s.mac_addr)+R("Sieć Wi‑Fi",s.wlan_essid);
+      var q=Math.min(100,Math.round((+s.wlan_strength||0)/70*100));
+      setMeter("mWifi",q,"Jakość łącza "+(+s.wlan_strength||0)+"/70","",q+"%",1);
+    }).catch(function(){});
+  }
+  function tick(){var u=$("#upt");if(u)u.textContent=fmtUp(up0+(Date.now()-t0)/1000)}
+  function res(){
+    if(document.hidden)return;
+    api(CGI+"sysinfo.sh").then(function(s){
+      var used=s.mem_total-s.mem_avail;
+      setMeter("mRam",used/s.mem_total*100,"Użyte "+fmtK(used)+" z "+fmtK(s.mem_total),"Dostępne "+fmtK(s.mem_avail));
+      var su=s.swap_total-s.swap_free;
+      if(s.swap_total>0)setMeter("mSwap",su/s.swap_total*100,"Użyte "+fmtK(su)+" z "+fmtK(s.swap_total),"Wolne "+fmtK(s.swap_free));
+      else setMeter("mSwap",0,"Swap wyłączony","","—");
+      if(s.sd_total>0)setMeter("mSd",s.sd_used/s.sd_total*100,"Zajęte "+fmtK(s.sd_used)+" z "+fmtK(s.sd_total),"Wolne "+fmtK(s.sd_free));
+      else setMeter("mSd",0,"Brak karty","","—");
+    }).catch(function(){});
+  }
+  api(CGI+"links.sh").then(function(l){
+    var h="";
+    [["high_res_stream","Strumień RTSP — wysoka rozdz."],["low_res_stream","Strumień RTSP — niska rozdz."],["audio_stream","Strumień audio"],["high_res_snapshot","Zdjęcie — wysoka rozdz."],["low_res_snapshot","Zdjęcie — niska rozdz."]].forEach(function(p){
+      if(l[p[0]])h+='<div class="it"><span class="l">'+p[1]+"<small>"+esc(l[p[0]])+'</small></span><button class="sec sm" data-copy="'+esc(l[p[0]])+'">Kopiuj</button></div>';
+    });
+    $("#lnk").innerHTML=h||'<div class="empty">Brak</div>';
+    $$("[data-copy]").forEach(function(b){b.onclick=function(){
+      var v=b.getAttribute("data-copy");
+      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Skopiowano")},function(){var t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Skopiowano")}catch(e){toast(v)}t.remove()});
+    }});
+  }).catch(function(){$("#lnk").innerHTML='<div class="empty">Błąd</div>'});
+  stat();res();
+  timers.push(setInterval(res,5000),setInterval(tick,1000),setInterval(stat,60000));
+};
+
+view.cam=function(el){
+  el.innerHTML='<h2>Kamera</h2><p class="lead">Zmiany działają od razu. Ustawienia nie synchronizują się z aplikacją Yi.</p><div id="cf"></div>';
+  var YN=function(a){return a};
+  var F=[
+   ["SWITCH_ON","sw","Kamera włączona","Włącza lub wyłącza obraz z kamery."],
+   ["SAVE_VIDEO_ON_MOTION","sw","Nagrywaj tylko przy ruchu","Wyłączone: nagrywanie ciągłe. Działa, gdy nagrywanie jest włączone."],
+   ["SENSITIVITY","s","Czułość detekcji","",[["low","Niska"],["medium","Średnia"],["high","Wysoka"]]],
+   ["SOUND_DETECTION","sw","Detekcja dźwięku"],
+   ["SOUND_SENSITIVITY","s","Czułość detekcji dźwięku","",[30,35,40,45,50,60,70,80,90].map(function(x){return[String(x),String(x)]})],
+   ["LED","sw","Dioda stanu"],
+   ["IR","sw","Diody podczerwieni","Widzenie nocne."],
+   ["ROTATE","sw","Obrót obrazu","Montaż pod sufitem."]
+  ];
+  var root=$("#cf");
+  root.innerHTML=cardHtml(F)+saveBar();
+  getConf("camera").then(function(c){
+    fill(root,c);
+  }).catch(function(){toast("Nie udało się wczytać ustawień",1)});
+  $("[data-save]",root).onclick=function(){
+    var b=this,d=collect(root);
+    var q="save_video_on_motion="+d.SAVE_VIDEO_ON_MOTION+"&sensitivity="+d.SENSITIVITY+"&sound_detection="+d.SOUND_DETECTION+"&sound_sensitivity="+d.SOUND_SENSITIVITY+"&led="+d.LED+"&ir="+d.IR+"&rotate="+d.ROTATE+"&switch_on="+d.SWITCH_ON;
+    busy(b,1);
+    api(CGI+"camera_settings.sh?"+q).then(function(r){if(r.error!=="false")throw 0;return setConf("camera",d)}).then(function(){toast("Zapisano")}).catch(function(){toast("Błąd zapisu",1)}).then(function(){busy(b,0);$("[data-msg]",root).textContent=""});
+  };
+};
+
+/* Nagrania: zdarzenia, poklatkowe, zdjęcia, FTP */
+view.rec=function(el){
+  el.innerHTML='<h2>Nagrania</h2><p class="lead">Zdarzenia wykryte przez kamerę, filmy poklatkowe i automatyczne czyszczenie karty.</p>'+
+   '<h3>Zdarzenia</h3><div class="card list" id="ev"><div class="empty"><i class="sp"></i></div></div><div class="acts"><button class="dng sm" id="evall">Usuń wszystkie zdarzenia</button></div>'+
+   '<h3>Filmy poklatkowe</h3><div class="card list" id="tl"><div class="empty"><i class="sp"></i></div></div>'+
+   '<h3>Zdjęcia i poklatkowe — ustawienia</h3><div id="f1"></div>'+
+   '<h3>Czyszczenie i czas zdarzeń</h3><div id="f2"></div>'+
+   '<h3>Wysyłka FTP</h3><div id="f3"></div>';
+  function events(){
+    api(CGI+"eventsdir.sh").then(function(r){
+      var a=r.records||[];
+      $("#ev").innerHTML=a.length?a.map(function(x){return'<div class="it" data-d="'+esc(x.dirname)+'"><span class="l">'+esc(x.datetime.replace("Date:","").replace("Time:","·"))+"<small>"+esc(x.dirname)+'</small></span><button class="dng sm" data-del="'+esc(x.dirname)+'">Usuń</button><span class="chev">›</span></div>'}).join(""):'<div class="empty">Brak zdarzeń</div>';
+      $$("#ev [data-del]").forEach(function(b){b.onclick=function(e){e.stopPropagation();ask("Usunąć wszystkie nagrania z tej godziny?","Usuń",1).then(function(y){if(y)api(CGI+"eventsdirdel.sh?dir="+b.getAttribute("data-del")).then(function(){toast("Usunięto");events()})})}});
+      $$("#ev [data-d]").forEach(function(b){b.onclick=function(){files(b.getAttribute("data-d"))}});
+    }).catch(function(){$("#ev").innerHTML='<div class="empty">Błąd odczytu</div>'});
+  }
+  function files(d){
+    sheet('<div class="acts" style="justify-content:space-between;margin-bottom:.7rem"><b>'+esc(d)+'</b><button class="sec sm" id="cl">Zamknij</button></div><video id="pl" controls playsinline hidden></video><div class="card list" id="fl" style="margin-top:.6rem"><div class="empty"><i class="sp"></i></div></div>');
+    $("#cl").onclick=closeSheet;
+    api(CGI+"eventsfile.sh?dirname="+d).then(function(r){
+      var a=r.records||[];
+      $("#fl").innerHTML=a.length?a.map(function(x){return'<div class="it" data-f="'+esc(x.filename)+'">'+(x.thumbfilename?'<img loading="lazy" src="record/'+d+"/"+esc(x.thumbfilename)+'" alt="">':"")+'<span class="l">'+esc(x.time.replace("Time:","").trim())+"<small>"+esc(x.filename)+'</small></span><a class="btn sec sm" href="record/'+d+"/"+esc(x.filename)+'" download onclick="event.stopPropagation()">Pobierz</a><button class="dng sm" data-x="'+esc(x.filename)+'">Usuń</button></div>'}).join(""):'<div class="empty">Brak plików</div>';
+      $$("#fl [data-f]").forEach(function(b){b.onclick=function(){var v=$("#pl");v.hidden=false;v.src="record/"+d+"/"+b.getAttribute("data-f");v.play()}});
+      $$("#fl [data-x]").forEach(function(b){b.onclick=function(e){e.stopPropagation();api(CGI+"eventsfiledel.sh?file="+d+"/"+b.getAttribute("data-x")).then(function(){toast("Usunięto");b.parentNode.remove()})}});
+    });
+  }
+  $("#evall").onclick=function(){ask("Usunąć WSZYSTKIE nagrania zdarzeń z karty? Tego nie da się cofnąć.","Usuń wszystko",1).then(function(y){if(y)api(CGI+"eventsdirdel.sh?dir=all").then(function(){toast("Usunięto");events()})})};
+  function tl(){
+    api(CGI+"timelapse.sh?action=list").then(function(r){
+      var a=r.records||[];
+      $("#tl").innerHTML=a.length?a.map(function(x){return'<div class="it"><span class="l">'+esc(x.date.replace("Date:","")+" "+x.time.replace("Time:",""))+"<small>"+esc(x.filename)+'</small></span><a class="btn sec sm" href="record/timelapse/'+esc(x.filename)+'" download>Pobierz</a><button class="dng sm" data-t="'+esc(x.filename)+'">Usuń</button></div>'}).join(""):'<div class="empty">Brak filmów poklatkowych</div>';
+      $$("#tl [data-t]").forEach(function(b){b.onclick=function(){ask("Usunąć ten film?","Usuń",1).then(function(y){if(y)api(CGI+"timelapse.sh?action=delete&file="+b.getAttribute("data-t")).then(function(){toast("Usunięto");tl()})})}});
+    }).catch(function(){$("#tl").innerHTML='<div class="empty">Brak filmów poklatkowych</div>'});
+  }
+  events();tl();
+  confForm($("#f1"),"system",[
+   ["SNAPSHOT","sw","Zdjęcia (snapshot)","Zalecany włączony swap, żeby uniknąć braków pamięci."],
+   ["SNAPSHOT_VIDEO","sw","Miniatury nagrań","Tworzy zdjęcie do każdego nagrania. Obciąża procesor."],
+   ["SNAPSHOT_LOW","sw","Tylko niska rozdzielczość","Mniejsze zużycie pamięci."],
+   ["TIMELAPSE","sw","Zdjęcia poklatkowe"],
+   ["TIMELAPSE_DT","t","Odstęp między klatkami [min]","1–6, 10, 15, 20, 30, 60, 120, 180, 240, 360, 1440 lub 1440+przesunięcie (np. 1440+720 = południe)."],
+   ["TIMELAPSE_VDT","t","Tworzenie filmu (crontab)","Np. 0 0 * * * = codziennie o północy. Puste lub przy wysyłce FTP = wyłączone."],
+   ["TIMELAPSE_FTP","sw","Wysyłaj klatki na FTP","Po wysłaniu plik lokalny jest usuwany."],
+   ["TIMELAPSE_FTP_SAME_NAME","sw","Nadpisuj plik na FTP","Używa tej samej nazwy pliku."]
+  ],{note:"Zmiany po restarcie kamery.",check:function(d){var ok=/^(1|2|3|4|5|6|10|15|20|30|60|120|180|240|360|1440|1440\+\d{1,4})$/.test(d.TIMELAPSE_DT);return ok?"":"Nieprawidłowy odstęp poklatkowy"}});
+  confForm($("#f2"),"system",[
+   ["FREE_SPACE","n","Wolne miejsce na karcie [%]","Starsze nagrania są kasowane, by utrzymać tyle wolnego miejsca. 0 = wyłączone."],
+   ["EVENTS_TIME","s","Czas zapisu zdarzeń","Jeśli data zdarzeń jest błędna, wybierz ręcznie.",[["autodetect","Wykryj automatycznie"],["local","Czas lokalny"],["gmt","GMT"]]]
+  ],{note:"Zmiany po restarcie kamery."});
+  confForm($("#f3"),"system",[
+   ["FTP_UPLOAD","sw","Wysyłaj zdarzenia na FTP"],
+   ["FTP_FILE_DELETE_AFTER_UPLOAD","sw","Usuń po wysłaniu","Skasuje z kamery wszystkie skopiowane pliki."],
+   ["FTP_DIR_TREE","sw","Zachowaj strukturę katalogów"],
+   ["FTP_HOST","t","Serwer FTP","Nazwa DNS lub adres IP."],
+   ["FTP_DIR","t","Katalog na serwerze","Puste = katalog główny. Brakujący zostanie utworzony."],
+   ["FTP_USERNAME","t","Użytkownik FTP"],
+   ["FTP_PASSWORD","p","Hasło FTP"]
+  ],{note:"Zmiany po restarcie kamery."});
+};
+
+/* Sieć */
+view.net=function(el){
+  el.innerHTML='<h2>Sieć</h2><p class="lead">Zmiany sieci wchodzą w życie po restarcie kamery. Błędne dane mogą odciąć dostęp do kamery.</p>'+
+   '<h3>Wi‑Fi</h3><div id="wf"></div><h3>Stały adres IP</h3><div id="sip"></div><h3>Nazwa i czas</h3><div id="gen"></div><h3>Porty</h3><div id="prt"></div>';
+  var wf=$("#wf");
+  wf.innerHTML='<div class="card"><div class="row f"><span class="l">Sieć (ESSID)</span><select id="ss"><option>skanowanie…</option></select></div><div class="row f" id="mr" hidden><span class="l">Nazwa sieci</span><input type="text" id="sm" autocomplete="off"></div><div class="row f"><span class="l">Hasło <span class="eye" data-eye>pokaż</span></span><input type="password" id="w1" autocomplete="off"></div><div class="row f"><span class="l">Powtórz hasło</span><input type="password" id="w2" autocomplete="off"></div></div><div class="acts"><button data-save>Zapisz Wi‑Fi</button><button class="sec" id="rs">Skanuj ponownie</button><span class="msg" data-msg></span></div>';
+  function scan(){
+    $("#ss").innerHTML="<option>skanowanie…</option>";
+    api(CGI+"wifi.sh?action=scan").then(function(r){
+      var a=(r.wifi||[]).filter(function(x){return x}),seen={};
+      $("#ss").innerHTML=a.filter(function(x){return seen[x]?0:(seen[x]=1)}).map(function(x){return"<option>"+esc(x)+"</option>"}).join("")+'<option value="__o">Inna…</option>';
+      $("#mr").hidden=true;
+    }).catch(function(){$("#ss").innerHTML='<option value="__o">Inna…</option>';$("#mr").hidden=false});
+  }
+  $("#ss").onchange=function(){$("#mr").hidden=this.value!=="__o"};
+  $("#rs").onclick=scan;scan();
+  $("[data-save]",wf).onclick=function(){
+    var b=this,s=$("#ss").value==="__o"?$("#sm").value:$("#ss").value;
+    if(!s)return toast("Podaj nazwę sieci",1);
+    if($("#w1").value!==$("#w2").value)return toast("Hasła się różnią",1);
+    busy(b,1);
+    api(CGI+"wifi.sh?action=save",{method:"POST",body:JSON.stringify({WIFI_ESSID:s,WIFI_PASSWORD:$("#w1").value,WIFI_PASSWORD2:$("#w2").value})}).then(function(r){if(r.error!=="false")throw 0;toast("Zapisano — zrestartuj kamerę")}).catch(function(){toast("Błąd zapisu",1)}).then(function(){busy(b,0);$("[data-msg]",wf).textContent=""});
+  };
+  var ip=/^$|^(\d{1,3}\.){3}\d{1,3}$/;
+  confForm($("#sip"),"system",[
+   ["STATIC_IP","t","Adres IP","Puste = DHCP."],["STATIC_MASK","t","Maska podsieci"],["STATIC_GW","t","Brama","Można zostawić puste."],["STATIC_DNS1","t","DNS 1"],["STATIC_DNS2","t","DNS 2"]
+  ],{note:"Błędny adres odetnie dostęp do kamery.",check:function(d){
+    for(var k in d)if(!ip.test(d[k]))return"Nieprawidłowy adres: "+k;
+    if(!d.STATIC_IP&&d.STATIC_MASK)return"Podaj adres IP";if(d.STATIC_IP&&!d.STATIC_MASK)return"Podaj maskę podsieci";return""}});
+  confForm($("#gen"),"system",[
+   ["HOSTNAME","t","Nazwa hosta","Puste = nazwa wygenerowana automatycznie."],
+   ["TIMEZONE","t","Strefa czasowa","Zmiana po restarcie kamery."],
+   ["NTPD","sw","Synchronizacja czasu (NTP)","Wymagana, gdy chmura jest wyłączona."],
+   ["NTP_SERVER","t","Serwer NTP"]
+  ],{note:"Zmiany po restarcie kamery.",check:function(d){return/^$|^([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(d.HOSTNAME)?"":"Nieprawidłowa nazwa hosta"},onload:function(c,r){
+    var row=$('[data-r="TIMEZONE"]',r),inp=$('[data-k="TIMEZONE"]',r),s=document.createElement("select");
+    s.style.width="100%";
+    s.innerHTML=TZ.map(function(x,i){return'<option value="'+i+'">'+esc(x[0])+"</option>"}).join("");
+    var cur=-1;TZ.forEach(function(x,i){if(x[1]===inp.value)cur=i});
+    if(cur<0&&inp.value){s.insertAdjacentHTML("beforeend",'<option value="x">Obecna: '+esc(inp.value)+"</option>");s.value="x"}else s.value=String(Math.max(cur,0));
+    if(cur<0&&!inp.value)inp.value=TZ[0][1];
+    inp.style.display="none";row.className="row st";row.appendChild(s);
+    s.onchange=function(){if(s.value!=="x")inp.value=TZ[s.value][1]};
+  }});
+  confForm($("#prt"),"system",[
+   ["RTSP_PORT","n","Port RTSP","Domyślnie 554."],["HTTPD_PORT","n","Port panelu WWW","Domyślnie 80 (tu 8080)."]
+  ],{note:"Zmiany po restarcie kamery.",check:function(d){return/^\d{1,5}$/.test(d.RTSP_PORT)&&/^\d{1,5}$/.test(d.HTTPD_PORT)?"":"Nieprawidłowy port"}});
+};
+
+/* Usługi */
+view.svc=function(el){
+  el.innerHTML='<h2>Usługi</h2><p class="lead">Zmiany wchodzą w życie po restarcie kamery.</p><h3>Ogólne</h3><div id="a"></div><h3>RTSP</h3><div id="b"></div><h3>ONVIF</h3><div id="c"></div><h3>Dostęp zdalny</h3><div id="d"></div><h3>Pamięć i system</h3><div id="e"></div>';
+  var N="Zmiany po restarcie kamery.";
+  confForm($("#a"),"system",[
+   ["DISABLE_CLOUD","sw","Wyłącz chmurę","Wyłącza aplikację Yi i funkcje chmurowe (tryb prywatny)."],
+   ["REC_WITHOUT_CLOUD","sw","Nagrywanie bez chmury","Zapis na karcie przy wyłączonej chmurze."],
+   ["TIME_OSD","sw","Znacznik czasu na obrazie","Działa tylko, jeśli kamera nie pokazuje go natywnie. Może rozjechać oś czasu w aplikacji."],
+   ["CUSTOM_WATERMARK","sw","Ukryj znak wodny","Zastępuje wbudowany znak pustym obrazem. Wymaga restartu."]
+  ],{note:N});
+  confForm($("#b"),"system",[
+   ["RTSP","sw","Serwer RTSP"],
+   ["RTSP_ALT","s","Program serwera RTSP","Alternatywny zużywa najmniej pamięci. go2rtc wspiera tylko dźwięk AAC.",[["standard","Standardowy (live555)"],["alternative","Alternatywny"],["go2rtc","go2rtc"]]],
+   ["RTSP_STREAM","s","Strumień","",[["high","Wysoka rozdzielczość"],["low","Niska rozdzielczość"],["both","Obie"]]],
+   ["RTSP_AUDIO","s","Dźwięk w strumieniu","",[["no","Wyłączony"],["pcm","PCM"],["alaw","A‑law"],["ulaw","µ‑law"],["aac","AAC"]]]
+  ],{note:N,onload:function(c,r){api(CGI+"status.json").then(function(s){if(s.go2rtc==="no"){var o=$('option[value="go2rtc"]',r);if(o)o.remove()}})}});
+  var oc=$("#c");
+  oc.innerHTML='<div id="o1"></div><h3>Szczegóły ONVIF</h3><div id="o2"></div>';
+  confForm($("#o1"),"system",[["ONVIF","sw","Serwer ONVIF"]],{note:N});
+  confForm($("#o2"),"system",[
+   ["ONVIF_WSDD","sw","Wykrywanie WS‑Discovery"],
+   ["ONVIF_PROFILE","s","Profil","",[["high","Wysoka rozdzielczość"],["low","Niska rozdzielczość"],["both","Obie"]]],
+   ["ONVIF_NETIF","s","Interfejs sieciowy","",[["eth0","Ethernet"],["wlan0","Wi‑Fi"]]],
+   ["ONVIF_WM_SNAPSHOT","sw","Znak wodny w zdjęciach"],
+   ["ONVIF_AUDIO_BC","s","Dekoder audio (głośnik)","Kodek dla kanału zwrotnego.",[["NONE","Brak"],["G711","G711"],["AAC","AAC"]]],
+   ["ONVIF_ENABLE_MEDIA2","sw","Media2","Konfiguracja i strumień Media2."],
+   ["ONVIF_FAULT_IF_UNKNOWN","sw","Błąd przy nieznanym żądaniu"],
+   ["ONVIF_SYNOLOGY_NVR","sw","Zgodność z Synology NVR"]
+  ],{note:N});
+  confForm($("#d"),"system",[
+   ["SSHD","sw","SSH"],
+   ["FTPD","sw","Serwer FTP"],
+   ["BUSYBOX_FTPD","sw","Starszy serwer FTP (BusyBox)","Zamiast Pure‑FTPd."],
+   ["TELNETD","sw","Telnet","Protokół niezabezpieczony. Włączaj tylko w razie potrzeby."],
+   ["HTTPD","sw","Panel WWW","Po wyłączeniu stracisz dostęp do tego panelu."],
+   ["MDNSD","sw","Multicast DNS"]
+  ],{note:N,check:function(d){return d.HTTPD==="no"?"":""},after:function(d){if(d.HTTPD==="no")toast("Panel WWW zniknie po restarcie",1)}});
+  confForm($("#e"),"system",[
+   ["SWAP_FILE","sw","Plik wymiany na karcie SD","Tworzy /tmp/sd/swapfile, który powiększa pamięć."],
+   ["SWAP_SWAPPINESS","s","Agresywność swapowania","0 = oszczędza kartę, wyższe = szybsza reakcja, ale szybsze zużycie karty.",[0,1,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100].map(function(x){return[String(x),String(x)]})],
+   ["KERNEL_TUNING","sw","Strojenie jądra","Optymalizacja pod kartę SD."]
+  ],{note:N});
+};
+
+/* Dźwięk */
+view.snd=function(el){
+  var vols=[12,10,8,6,4,2,0,-2,-4,-6,-8,-10,-12].map(function(v){return'<option value="'+v+'"'+(v===0?" selected":"")+">"+(v>0?"+":"")+v+" dB</option>"}).join("");
+  el.innerHTML='<h2>Dźwięk</h2><p class="lead">Odtwarzanie na głośniku kamery.</p><h3>Zamiana tekstu na mowę</h3><div class="card"><div class="row st"><input type="text" id="tx" placeholder="Wpisz tekst…"></div><div class="row"><span class="l">Głos</span><select id="tl"><option value="pl">Polski</option></select></div><div class="row"><span class="l">Głośność</span><select id="tv">'+vols+'</select></div></div><div class="acts"><button id="ts">Odtwórz</button><span class="msg" id="tm">Mowa generowana na kamerze (espeak-ng), bez serwerów zewnętrznych.</span></div>'+
+   '<h3>Odtwarzanie pliku</h3><div class="card"><div class="row st"><input type="file" id="wf" accept=".wav,.pcm"><span class="hint">Format: S16LE, 16 kHz, 16 bit, mono.</span></div><div class="row"><span class="l">Głośność</span><select id="wv">'+vols+'</select></div></div><div class="acts"><button id="ws">Odtwórz plik</button><span class="msg" id="wm"></span></div>';
+  function done(m,r){var ok=r&&r.error==="false";m.textContent=ok?"Odtworzono":(r&&r.description)||"Błąd";toast(ok?"Odtworzono":(r&&r.description)||"Błąd",!ok)}
+  $("#ts").onclick=function(){
+    var t=$("#tx").value;if(!t)return toast("Wpisz tekst",1);
+    var b=this;b.disabled=true;$("#tm").innerHTML='<i class="sp"></i> odtwarzanie…';
+    api(CGI+"speak.sh?lang="+$("#tl").value+"&voldb="+$("#tv").value,{method:"POST",body:t}).then(function(r){done($("#tm"),r)}).catch(function(){done($("#tm"))}).then(function(){b.disabled=false});
+  };
+  $("#ws").onclick=function(){
+    var f=$("#wf").files[0];if(!f)return toast("Wybierz plik",1);
+    var b=this,fd=new FormData();fd.append("file",f);b.disabled=true;$("#wm").innerHTML='<i class="sp"></i> wysyłanie…';
+    api(CGI+"speaker.sh?voldb="+$("#wv").value,{method:"POST",body:fd}).then(function(r){done($("#wm"),r)}).catch(function(){done($("#wm"))}).then(function(){b.disabled=false});
+  };
+};
+
+/* Zaawansowane: dostęp, cron */
+view.adv=function(el){
+  el.innerHTML='<h2>Zaawansowane</h2><p class="lead">Uwierzytelnianie i zadania cron.</p><h3>Uwierzytelnianie</h3><div id="au"></div><h3>Cron i diagnostyka</h3><div id="cr"></div>';
+  confForm($("#au"),"system",[
+   ["USERNAME","t","Użytkownik","Dla RTSP, ONVIF i panelu WWW."],
+   ["PASSWORD","p","Hasło","Dla RTSP, ONVIF i panelu WWW."],
+   ["SSH_PASSWORD","p","Hasło roota","Dla SSH, Telnet i FTP."]
+  ],{note:"Po zmianie przeglądarka zapyta o nowe dane po restarcie kamery."});
+  confForm($("#cr"),"system",[
+   ["CRONTAB","a","Zadania cron","Format: min godz dzień miesiąc dzień_tyg polecenie. Jedno zadanie w wierszu."],
+   ["DEBUG_LOG","sw","Dziennik diagnostyczny","Tworzy /tmp/sd/hack_debug.log podczas startu."]
+  ],{note:"Zmiany po restarcie kamery."});
+};
+
+/* Konserwacja */
+view.sys=function(el){
+  el.innerHTML='<h2>Konserwacja</h2><p class="lead">Kopia ustawień, restart, przywracanie i aktualizacja.</p>'+
+   '<h3>Kopia ustawień</h3><div class="card"><div class="row"><span class="l">Pobierz kopię<small>Plik config.tar.bz2 ze wszystkimi ustawieniami.</small></span><a class="btn sec sm" href="cgi-bin/save.sh" download="config.tar.bz2">Pobierz</a></div><div class="row st"><span class="l">Przywróć z pliku</span><input type="file" id="lf" accept=".bz2"></div></div><div class="acts"><button id="lb" class="sec">Wczytaj ustawienia</button><span class="msg" id="lm"></span></div>'+
+   '<h3>Restart</h3><div class="card"><div class="row"><span class="l">Zrestartuj kamerę<small>Trwa ok. minuty. Panel połączy się ponownie sam.</small></span><button class="sm" id="rb">Restartuj</button></div></div>'+
+   '<h3>Ustawienia fabryczne yi‑cam</h3><div class="card"><div class="row"><span class="l">Przywróć domyślne<small>Usuwa Twoje ustawienia, w tym hasła i Wi‑Fi panelu.</small></span><button class="dng sm" id="rr">Resetuj</button></div></div>';
+  $("#lb").onclick=function(){
+    var f=$("#lf").files[0];if(!f)return toast("Wybierz plik",1);
+    var fd=new FormData();fd.append("file",f);$("#lm").innerHTML='<i class="sp"></i>';
+    fetch(CGI+"load.sh",{method:"POST",body:fd}).then(function(r){return r.text()}).then(function(t){$("#lm").textContent=t.trim();toast(t.trim(),/fail/i.test(t))}).catch(function(){toast("Błąd wczytywania",1)});
+  };
+  function waitBack(){
+    var down=false,n=0;
+    var iv=setInterval(function(){
+      n++;
+      fetch(CGI+"sysinfo.sh",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;if(down){clearInterval(iv);location.reload()}}).catch(function(){down=true});
+      if(n>120)clearInterval(iv);
+    },3000);
+  }
+  $("#rb").onclick=function(){ask("Zrestartować kamerę?","Restartuj").then(function(y){if(y){api(CGI+"reboot.sh").catch(function(){});toast("Restartuję…");setTimeout(waitBack,4000)}})};
+  $("#rr").onclick=function(){ask("Przywrócić ustawienia fabryczne yi‑cam? Stracisz wszystkie zmiany, w tym hasła.","Resetuj",1).then(function(y){if(y)api(CGI+"reset.sh").then(function(){toast("Zresetowano — zrestartuj kamerę")}).catch(function(){toast("Błąd",1)})})};
+};
+
+/* ---------- router ---------- */
+function nav(){
+  $("#nav").innerHTML=PAGES.map(function(p){return'<a href="#/'+p[0]+'" data-p="'+p[0]+'">'+p[1]+"</a>"}).join("");
+}
+function route(){
+  timers.forEach(clearInterval);timers=[];cc={};q=[];
+  var id=(location.hash.replace(/^#\/?/,"")||"home");
+  if(!view[id])id="home";
+  $$("#nav a").forEach(function(a){a.className=a.getAttribute("data-p")===id?"on":""});
+  var el=$("#app");el.innerHTML="";window.scrollTo(0,0);
+  view[id](el);
+  var on=$("#nav a.on");if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"});
+}
+nav();
+window.addEventListener("hashchange",route);
+route();
+
+</script>
+</body>
+</html>

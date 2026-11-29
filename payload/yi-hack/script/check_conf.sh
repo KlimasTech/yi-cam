@@ -1,0 +1,113 @@
+#!/bin/sh
+
+SYSTEM_CONF_FILE="/tmp/sd/yi-hack/etc/system.conf"
+CAMERA_CONF_FILE="/tmp/sd/yi-hack/etc/camera.conf"
+
+PARMS1="
+HTTPD=yes
+TELNETD=yes
+SSHD=yes
+FTPD=yes
+BUSYBOX_FTPD=no
+MDNSD=yes
+DISABLE_CLOUD=no
+REC_WITHOUT_CLOUD=no
+RTSP=yes
+RTSP_ALT=standard
+RTSP_STREAM=high
+RTSP_AUDIO=aac
+RTSP_STI=yes
+SPEAKER_AUDIO=yes
+SNAPSHOT=yes
+SNAPSHOT_VIDEO=no
+SNAPSHOT_LOW=no
+TIMELAPSE=no
+TIMELAPSE_FTP=no
+TIMELAPSE_FTP_SAME_NAME=no
+TIMELAPSE_DT=60
+TIMELAPSE_VDT=
+ONVIF=yes
+ONVIF_WSDD=yes
+ONVIF_PROFILE=high
+ONVIF_NETIF=wlan0
+ONVIF_WM_SNAPSHOT=yes
+ONVIF_AUDIO_BC=NONE
+ONVIF_ENABLE_MEDIA2=no
+ONVIF_FAULT_IF_UNKNOWN=no
+ONVIF_FAULT_IF_SET=no
+ONVIF_SYNOLOGY_NVR=no
+TIME_OSD=no
+NTPD=yes
+NTP_SERVER=pool.ntp.org
+SWAP_FILE=yes
+SWAP_SWAPPINESS=15
+KERNEL_TUNING=yes
+RTSP_PORT=554
+HTTPD_PORT=80
+USERNAME=
+PASSWORD=
+TIMEZONE=
+EVENTS_TIME=autodetect
+FREE_SPACE=0
+FTP_UPLOAD=no
+FTP_HOST=
+FTP_DIR=
+FTP_DIR_TREE=no
+FTP_USERNAME=
+FTP_PASSWORD=
+FTP_FILE_DELETE_AFTER_UPLOAD=yes
+SSH_PASSWORD=
+CRONTAB=
+DEBUG_LOG=no
+STATIC_IP=
+STATIC_MASK=
+STATIC_GW=
+STATIC_DNS1=
+STATIC_DNS2=
+CUSTOM_WATERMARK=no"
+
+PARMS2="
+SWITCH_ON=yes
+SAVE_VIDEO_ON_MOTION=yes
+MOTION_DETECTION=no
+SENSITIVITY=low
+AI_HUMAN_DETECTION=no
+AI_VEHICLE_DETECTION=no
+AI_ANIMAL_DETECTION=no
+FACE_DETECTION=no
+MOTION_TRACKING=no
+SOUND_DETECTION=no
+SOUND_SENSITIVITY=80
+LED=no
+ROTATE=no
+IR=yes
+CRUISE=no"
+
+if [ ! -f $SYSTEM_CONF_FILE ]; then
+    touch $SYSTEM_CONF_FILE
+fi
+for i in $PARMS1
+do
+    if [ ! -z "$i" ]; then
+        PAR=$(echo "$i" | cut -d= -f1)
+        MATCH=$(cat $SYSTEM_CONF_FILE | grep ^$PAR=)
+        if [ -z "$MATCH" ]; then
+            echo "$i" >> $SYSTEM_CONF_FILE
+        fi
+    fi
+done
+
+if [ ! -f $CAMERA_CONF_FILE ]; then
+    touch $CAMERA_CONF_FILE
+fi
+for i in $PARMS2
+do
+    if [ ! -z "$i" ]; then
+        PAR=$(echo "$i" | cut -d= -f1)
+        MATCH=$(cat $CAMERA_CONF_FILE | grep ^$PAR=)
+        if [ -z "$MATCH" ]; then
+            echo "$i" >> $CAMERA_CONF_FILE
+        fi
+    fi
+done
+

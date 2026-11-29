@@ -1,0 +1,9 @@
+# wlasne/pochodne - nie do repo
+upstream/
+build/
+dist/stare-*/
+dist/*.tar.gz
+src/panel/dist/
+.secrets-scan.txt
+*.log
+__pycache__/
