@@ -1,34 +1,23 @@
-# yi-cam — firmware yi-hack z polskim panelem dla kamery Yi (y21ga; y291ga też się buduje)
+# yi-cam
 
-Gotowa paczka instalacyjna zbudowana na podstawie karty SD działającej kamery
-(Yi 1080p Home, model **y291ga**, firmware stockowy **9.0.35**, yi-hack-Allwinner-v2 **0.3.7**).
-Po wgraniu na kartę kamera dostaje ten sam firmware i ten sam panel WWW, który działa na kamerze wzorcowej,
-ale **bez** haseł, danych Wi-Fi, kluczy SSH i innych danych konkretnego egzemplarza.
+Prosty, minimalistyczny panel do kamery Yi (Yi 1080p Home: **y21ga** i **y291ga**) działający na firmware
+[yi-hack-Allwinner-v2](https://github.com/roleoroleo/yi-hack-Allwinner-v2) 0.3.7. Jedna ciemna strona po polsku na porcie 8080,
+bez chmury Yi, MQTT i PTZ. Kamera dostaje paczkę na kartę microSD i działa lokalnie.
 
-> Stan sprawdzenia: paczka przeszła kontrole automatyczne (patrz niżej), ale **nie była jeszcze
-> uruchomiona na świeżej kamerze ani po restarcie kamery wzorcowej**. Pierwszą instalację
-> zrób na kamerze, której zawartość możesz stracić, i miej zrzut flash (robi go sam instalator).
+**Podstawowe funkcje panelu**
+- **Przegląd**: zużycie RAM, swapu i karty microSD, sygnał Wi‑Fi, zdjęcie z kamery, linki do strumieni RTSP i zdjęć.
+- **Kamera**: dioda statusu, obrót obrazu, podczerwień, wykrywanie dźwięku, czułość.
+- **Nagrania**: lista zdarzeń, odtwarzanie i usuwanie plików, zdjęcia i filmy poklatkowe, wysyłka FTP.
+- **Sieć**: Wi‑Fi, stały adres IP, NTP i strefa czasowa, porty.
+- **Usługi**: RTSP, ONVIF, SSH, hasło i użytkownik panelu.
+- **Dźwięk**: odtwarzanie plików przez głośnik i polska synteza mowy (lokalnie na kamerze).
+- **Konserwacja**: restart, kopia i przywrócenie ustawień, ustawienia fabryczne.
 
-## Wariant y21ga i rename yi-hack → yi-cam
+Szczegóły zmian względem oficjalnego yi-hack: [CHANGES.md](CHANGES.md). Katalog firmware na karcie nazywa się `yi-cam`
+(a nie `yi-hack`): [docs/RENAME_YI_CAM.md](docs/RENAME_YI_CAM.md).
 
-Pakiet `dist/yi-cam-y21ga-0.3.7.zip` (i `.tar.gz`) jest dla **Yi 1080p Home y21ga**: SN `IFUS…`, firmware stock `9.0.19*`
-(tabela zgodności upstream: `9.0.19*` + `IFUS` → `y21ga`; wydanie 0.3.7 jest najnowsze).
-Oficjalne `y21ga_0.3.7.tgz` różni się od `y291ga_0.3.7.tgz` tylko trzema plikami (`model_suffix`, `lower_half_init.sh`,
-`etc/defaults.tar.bz2` — ten sam w treści), więc wszystkie zmiany yi-cam (usunięte MQTT/Proxychains/PTZ, panel PL, TTS, domyślna
-konfiguracja) przeniesiono 1:1, a `lower_half_init.sh` i `Factory/` pochodzą z oficjalnego `y21ga` (`base/y21ga/`).
-
-Folder firmware na karcie to **`yi-cam`** (nie `yi-hack`). `build.py` zamienia nazwę w całej paczce:
-- skrypty, shebangi (`#!/tmp/sd/yi-cam/bin/busybox`), CGI, `lower_half_init.sh`: `yi-hack`→`yi-cam`, `YI_HACK*`→`YI_CAM*`, `Yi Hack`→`Yi Cam`
-  (hostname domyślny, usługa mDNS `_yi-cam._tcp`);
-- binarki (12 plików: `dropbearmulti`, `imggrabber`, `ipc_cmd`, `onvif_*`, `wsd_simple_server`, `libwolfssl`, `libjq`, `mdnsd`, `sftp-server`):
-  podmiana **bajt w bajt** (ta sama długość pliku). Ścieżki dostają podwójny ukośnik (`/tmp/sd/yi-cam//bin/x` — poprawna ścieżka POSIX),
-  ścieżki kompilacji w debug-stringach też zamienione;
-- **wyłączona aktualizacja z GitHuba** (`www/cgi-bin/fw_upgrade.sh` to atrapa, w panelu usunięta sekcja „Aktualizacja firmware”):
-  oficjalne wydania rozpakowują się do katalogu `yi-hack` i zepsułyby kartę. Nową wersję wgrywasz nową paczką.
-- `verify.py` sprawdza, że w nazwach plików i w treści (także w `.gz`/`.bz2`) nie ma już `yi-hack`.
-
-Nie sprawdzono na prawdziwej kamerze (pierwszy start y21ga, pierwsze uruchomienie po renamie, działanie binarek z podmienionymi
-stringami). Instalator robi zrzut flash do `backup/` — zachowaj go.
+> Paczki przeszły kontrole automatyczne (`verify.py`), ale **nie były jeszcze uruchomione na świeżej kamerze**. Pierwszą
+> instalację zrób na kamerze, której zawartość możesz stracić. Instalator sam robi zrzut flash do `backup/` — zachowaj go.
 
 ## Pobieranie
 
