@@ -16,7 +16,7 @@ bez chmury Yi, MQTT i PTZ. Kamera dostaje paczkę na kartę microSD i działa lo
 Szczegóły zmian względem oficjalnego yi-hack: [CHANGES.md](CHANGES.md). Katalog firmware na karcie nazywa się `yi-cam`
 (a nie `yi-hack`): [docs/RENAME_YI_CAM.md](docs/RENAME_YI_CAM.md).
 
-> Paczki przeszły kontrole automatyczne (`verify.py`), ale **nie były jeszcze uruchomione na świeżej kamerze**. Pierwszą
+> Paczki przeszły kontrole automatyczne (`verify.py`). Zawartość paczek y21ga i y291ga działa na kamerach produkcyjnych (pliki firmware są z nimi zgodne co do sumy kontrolnej); paczka y211ga **nie była uruchomiona na kamerze**, a żadna paczka **nie była instalowana na świeżej karcie**. Pierwszą
 > instalację zrób na kamerze, której zawartość możesz stracić. Instalator sam robi zrzut flash do `backup/` — zachowaj go.
 
 ## Pobieranie

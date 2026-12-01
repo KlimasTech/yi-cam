@@ -9,6 +9,7 @@ Porównanie: oficjalne `y291ga_0.3.7.tgz` (382 pliki) kontra paczka yi-cam (408 
   `model_suffix` i `defaults.tar.bz2`, reszta `Factory/` identyczna).
 - Panel, Usługi → **Podgląd w przeglądarce (go2rtc)**: przełączniki `GO2RTC_WEB` i `SNAPSHOT_NOAUTH`
   (dotąd tylko ręcznie w `system.conf`). Zmiany po restarcie kamery. Wybór `go2rtc` jako programu RTSP był już w panelu.
+- `www/cgi-bin/sysinfo.sh`: pasek karty microSD pokazywał 0 B, bo `df /tmp/sd` zwraca ostatni punkt montowania tego samego urządzenia (bind mounty), a nie `/tmp/sd`; teraz odczyt idzie po kolumnie `Use%`.
 - `build.py`: `SHA256SUMS` zawiera sumy wszystkich modeli (wcześniej nadpisywał je ostatni zbudowany).
 
 ## Usunięte
