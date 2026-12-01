@@ -413,7 +413,7 @@ view.net=function(el){
 
 /* Usługi */
 view.svc=function(el){
-  el.innerHTML='<h2>Usługi</h2><p class="lead">Zmiany wchodzą w życie po restarcie kamery.</p><h3>Ogólne</h3><div id="a"></div><h3>RTSP</h3><div id="b"></div><h3>ONVIF</h3><div id="c"></div><h3>Dostęp zdalny</h3><div id="d"></div><h3>Pamięć i system</h3><div id="e"></div>';
+  el.innerHTML='<h2>Usługi</h2><p class="lead">Zmiany wchodzą w życie po restarcie kamery.</p><h3>Ogólne</h3><div id="a"></div><h3>RTSP</h3><div id="b"></div><h3>Podgląd w przeglądarce (go2rtc)</h3><div id="g"></div><h3>ONVIF</h3><div id="c"></div><h3>Dostęp zdalny</h3><div id="d"></div><h3>Pamięć i system</h3><div id="e"></div>';
   var N="Zmiany po restarcie kamery.";
   confForm($("#a"),"system",[
    ["DISABLE_CLOUD","sw","Wyłącz chmurę","Wyłącza aplikację Yi i funkcje chmurowe (tryb prywatny)."],
@@ -427,6 +427,10 @@ view.svc=function(el){
    ["RTSP_STREAM","s","Strumień","",[["high","Wysoka rozdzielczość"],["low","Niska rozdzielczość"],["both","Obie"]]],
    ["RTSP_AUDIO","s","Dźwięk w strumieniu","",[["no","Wyłączony"],["pcm","PCM"],["alaw","A‑law"],["ulaw","µ‑law"],["aac","AAC"]]]
   ],{note:N,onload:function(c,r){api(CGI+"status.json").then(function(s){if(s.go2rtc==="no"){var o=$('option[value="go2rtc"]',r);if(o)o.remove()}})}});
+  confForm($("#g"),"system",[
+   ["GO2RTC_WEB","sw","Podgląd wideo w przeglądarce","Uruchamia go2rtc na porcie 1984 (stream.mp4?src=cam lub cam_hd), bez hasła. Zużywa pamięć; włączaj tylko w zaufanej sieci."],
+   ["SNAPSHOT_NOAUTH","sw","Zdjęcie bez hasła","Udostępnia snapshot.sh bez logowania (do wstawienia obrazu na zewnętrznej stronie w sieci lokalnej)."]
+  ],{note:N});
   var oc=$("#c");
   oc.innerHTML='<div id="o1"></div><h3>Szczegóły ONVIF</h3><div id="o2"></div>';
   confForm($("#o1"),"system",[["ONVIF","sw","Serwer ONVIF"]],{note:N});

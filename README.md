@@ -1,6 +1,6 @@
 # yi-cam
 
-Prosty, minimalistyczny panel do kamery Yi (Yi 1080p Home: **y21ga** i **y291ga**) działający na firmware
+Prosty, minimalistyczny panel do kamery Yi (Yi 1080p Home: **y21ga**, **y211ga** i **y291ga**) działający na firmware
 [yi-hack-Allwinner-v2](https://github.com/roleoroleo/yi-hack-Allwinner-v2) 0.3.7. Jedna ciemna strona po polsku na porcie 8080,
 bez chmury Yi, MQTT i PTZ. Kamera dostaje paczkę na kartę microSD i działa lokalnie.
 
@@ -9,7 +9,7 @@ bez chmury Yi, MQTT i PTZ. Kamera dostaje paczkę na kartę microSD i działa lo
 - **Kamera**: dioda statusu, obrót obrazu, podczerwień, wykrywanie dźwięku, czułość.
 - **Nagrania**: lista zdarzeń, odtwarzanie i usuwanie plików, zdjęcia i filmy poklatkowe, wysyłka FTP.
 - **Sieć**: Wi‑Fi, stały adres IP, NTP i strefa czasowa, porty.
-- **Usługi**: RTSP, ONVIF, SSH, hasło i użytkownik panelu.
+- **Usługi**: RTSP (w tym wybór go2rtc), podgląd w przeglądarce (go2rtc), ONVIF, SSH, hasło i użytkownik panelu.
 - **Dźwięk**: odtwarzanie plików przez głośnik i polska synteza mowy (lokalnie na kamerze).
 - **Konserwacja**: restart, kopia i przywrócenie ustawień, ustawienia fabryczne.
 
@@ -26,6 +26,7 @@ Gotowe paczki (zip = zawartość korzenia karty SD) są w katalogu `dist/` oraz 
 | Plik | Dla kamery |
 |---|---|
 | `yi-cam-y21ga-0.3.7.zip` | Yi 1080p Home **y21ga** (SN `IFUS…`/`BFUS…`/`RFUS…`, firmware stock `9.0.19*`) |
+| `yi-cam-y211ga-0.3.7.zip` | Yi 1080p Home **y211ga** (SN `IFUS…`/`QFUS…`/`RFUS…`, firmware stock `9.0.36*` / `12.0.37*` / `12.1.37*`) |
 | `yi-cam-y291ga-0.3.7.zip` | Yi 1080p Home **y291ga** (SN `QFUS…`/`RFUS…`, firmware stock `9.0.35*`) |
 
 Wybór paczki zależy od **firmware stockowego i prefiksu SN razem** — nie od nazwy „Yi 1080p Home”. Zła paczka nie ruszy kamery
@@ -70,7 +71,7 @@ Szczegóły: [CHANGES.md](CHANGES.md). Co leży na karcie wzorcowej i co z tego 
 
 ## Instalacja na nowej kamerze
 
-Wymagania: karta microSD FAT32 (8–32 GB, Class 10), kamera y21ga z firmware stockowym 9.0.19 (dla y291ga: 9.0.35),
+Wymagania: karta microSD FAT32 (8–32 GB, Class 10), kamera y21ga z firmware stockowym 9.0.19 (dla y211ga: 9.0.36, dla y291ga: 9.0.35),
 Python 3 na komputerze (tylko biblioteka standardowa).
 
 1. Włóż kartę do czytnika, sformatuj jako **FAT32**.
@@ -100,7 +101,7 @@ Karta musi **zostać w kamerze na stałe** — cały firmware yi-hack żyje na k
 ## Budowanie paczki od nowa
 
 ```
-python build.py y21ga   # payload/ + base/y21ga  ->  dist/yi-cam-y21ga-0.3.7.zip i .tar.gz + SHA256SUMS (też: y291ga)
+python build.py y21ga   # payload/ + base/y21ga  ->  dist/yi-cam-y21ga-0.3.7.zip i .tar.gz + SHA256SUMS (też: y211ga, y291ga)
 python verify.py y21ga # skan sekretów, składnia 43 skryptów, zgodność zip/tar, test prepare_sd.py
 ```
 
@@ -127,7 +128,7 @@ Sprawdzone (`verify.py` i ręcznie na kamerze wzorcowej):
 
 **Niesprawdzone:**
 - start świeżej kamery z tej paczki oraz restart kamery wzorcowej po zmianach w `system.sh`/`wd.sh`,
-- inne modele niż y21ga i y291ga (y211ga/y213ga mają inne paczki bazowe — nie używaj tej paczki),
+- inne modele niż y21ga, y211ga i y291ga (np. y213ga ma inną paczkę bazową — nie używaj tej paczki),
 - pierwsze uruchomienie przy pustej flash-ce (zakłada stock 9.0.35 jak na kamerze wzorcowej).
 
 ## Licencje i źródła

@@ -2,6 +2,15 @@
 
 Porównanie: oficjalne `y291ga_0.3.7.tgz` (382 pliki) kontra paczka yi-cam (408 plików). Wyniki z SHA-256 plik po pliku.
 
+## Aktualizacja: go2rtc 1.10.0, y211ga, przełączniki podglądu
+
+- `bin/go2rtc` 1.9.14 → **1.10.0** (`go2rtc_linux_armv6`, 5,0 MB; sprawdzone na y21ga: `go2rtc -version`).
+- Nowa paczka **y211ga** (`base/y211ga/` z oficjalnego `y211ga_0.3.7.tgz`; od y21ga różni się tylko `lower_half_init.sh`,
+  `model_suffix` i `defaults.tar.bz2`, reszta `Factory/` identyczna).
+- Panel, Usługi → **Podgląd w przeglądarce (go2rtc)**: przełączniki `GO2RTC_WEB` i `SNAPSHOT_NOAUTH`
+  (dotąd tylko ręcznie w `system.conf`). Zmiany po restarcie kamery. Wybór `go2rtc` jako programu RTSP był już w panelu.
+- `build.py`: `SHA256SUMS` zawiera sumy wszystkich modeli (wcześniej nadpisywał je ostatni zbudowany).
+
 ## Usunięte
 
 | Obszar | Co |

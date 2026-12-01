@@ -5,7 +5,7 @@ Wejście : payload/   - drzewo plików z karty SD działającej kamery (bez sekr
           base/      - pliki z oficjalnego wydania yi-hack 0.3.7 (Factory/, lower_half_init.sh)
 Wyjście : dist/yi-cam-<model>-<wersja>.zip i .tar.gz + SHA256SUMS  (zawartość = korzeń karty SD)
 
-Użycie  : python build.py [y21ga|y291ga]     (domyślnie y21ga)
+Użycie  : python build.py [y21ga|y211ga|y291ga]     (domyślnie y21ga)
           Katalog firmware na karcie to ZAWSZE yi-cam (rename yi-hack -> yi-cam w skryptach i binariach).
 Hasła i dane Wi-Fi NIE trafiają do paczki - wpisuje je prepare_sd.py podczas przygotowania karty.
 """
@@ -18,7 +18,7 @@ MODEL = sys.argv[1] if len(sys.argv) > 1 else "y21ga"
 _sf = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".secrets-scan.txt")
 SECRETS = [l.strip() for l in open(_sf, encoding="utf8")] if os.path.exists(_sf) else []
 SECRETS = [x for x in SECRETS if x and not x.startswith("#")]
-assert MODEL in ("y21ga", "y291ga"), MODEL
+assert MODEL in ("y21ga", "y211ga", "y291ga"), MODEL
 BASE = os.path.join(ROOT, "base", MODEL)
 BUILD = os.path.join(ROOT, "build", "sd")
 DIST = os.path.join(ROOT, "dist")
@@ -272,7 +272,12 @@ def main():
         h = hashlib.sha256(open(pth, "rb").read()).hexdigest()
         sums.append("%s  %s" % (h, os.path.basename(pth)))
         log("%-40s %8.1f kB  sha256 %s" % (os.path.basename(pth), os.path.getsize(pth) / 1024, h[:16]))
-    write(os.path.join(DIST, "SHA256SUMS"), "\n".join(sums) + "\n")
+    # SHA256SUMS zbiera wpisy wszystkich modeli (nie nadpisuje sum innych paczek)
+    sf = os.path.join(DIST, "SHA256SUMS")
+    mine = (os.path.basename(zpath), os.path.basename(tpath))
+    prev = open(sf, encoding="utf8").read().splitlines() if os.path.exists(sf) else []
+    prev = [l for l in prev if l.strip() and l.split("  ")[-1] not in mine]
+    write(sf, "\n".join(sorted(prev + sums, key=lambda l: l.split("  ")[-1])) + "\n")
     log("plikow w paczce:", len(files))
     shutil.rmtree(os.path.join(ROOT, "build"), ignore_errors=True)
 
